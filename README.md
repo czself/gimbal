@@ -26,6 +26,14 @@
 | [DEBUG_LOG.md](DEBUG_LOG.md) | 历史调试记录 |
 | [文档](文档) | 开发板、电机和相机参考资料 |
 
+## 联调时观察哪些量
+
+| 环节 | 检查点 |
+| --- | --- |
+| 姿态反馈 | 静止时观察姿态角与陀螺读数，轻微转动机构后核对轴向与反馈符号。[BMI088 驱动](modules/imu/bmi088/bsp_bmi088.c) · [AHRS](modules/imu/ahrs/ahrs.c) |
+| 电机反馈 | 核对 Pitch、Yaw 的配置 ID 和各自反馈，沿 CAN 收发计数定位报文或索引问题。[电机模块](modules/gimbal/motor/gimbal.c) |
+| 闭环输出 | 对照目标角、反馈角和速度响应，观察稳态误差与输出限幅。[PID 实现](modules/gimbal/pid/pid.c) · [调试记录](DEBUG_LOG.md) |
+
 ## 当前代码中的硬件配置
 
 | 项目 | 配置 |
